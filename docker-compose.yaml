@@ -1,0 +1,73 @@
+services:
+  proxy:
+    image: nginx:alpine3.24-slim
+    container_name: nginx-proxy
+    restart: unless-stopped
+    ports: 
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - proxy-net
+    depends_on:
+      - basicDemo
+      - externalApi
+      - selfMadeApi
+  
+  basicDemo:
+    build:
+      context: .
+      dockerfile: src/fastapidemo/basicDemo/Dockerfile
+    image: fastapidemo:latest
+    expose:
+      - "8000"
+    networks:
+      - proxy-net
+  
+  externalApi:
+    build: 
+      context: .
+      dockerfile: src/fastapidemo/ExternalApi/Dockerfile
+    image: externalfastapidemo:latest
+    expose:
+      - "8000"
+    networks:
+      - proxy-net
+  
+  selfMadeApi:
+    build:
+      context: .
+      dockerfile: src/fastapidemo/selfMadeApiDemo/Dockerfile
+    image: selfmadeapi:latest
+    expose:
+      - "8000"
+    env_file:
+      - src/fastapidemo/selfMadeApiDemo/.env
+    networks:
+      - proxy-net
+    depends_on:
+      postgresDb:
+        condition: service_healthy
+
+  postgresDb:
+    image: postgres:alpine3.24
+    volumes:
+      - demoData:/var/lib/postgresql
+    ports:
+      - 5432:5432
+    env_file:
+      - src/fastapidemo/selfMadeApiDemo/.env
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - proxy-net
+
+volumes:
+  demoData:
+
+networks:
+  proxy-net:

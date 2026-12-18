@@ -1,0 +1,25 @@
+[project]
+name = "fastapidemo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "EljasPuumalainen", email = "eljaspuumalainen@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]==0.112.0",
+    "httpx==0.29.0",
+    "pandas==3.1.2",
+    "psycopg[binary]>=3.3.10",
+    "pydantic==2.7.0",
+    "requests==2.34.2",
+    "sqlalchemy==2.1.0",
+]
+
+[project.scripts]
+fastapidemo = "fastapidemo:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"

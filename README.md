@@ -50,17 +50,21 @@ copy paste these URLs
 - FastAPI
 - Nginx
 
-## Future improvements
-- HTTPS support in Nginx (port 443 is not in use yet)
-- Make Nginx resolve container names at runtime, so a restarted container doesn't break routing
-- Remove the published Postgres port
-- Add tests 
-    - Test API endpoints
-    - Test database connection 
-- Improve overall fault tolerance
-    - Handle database errors
-    - return clear HTTP errors
-- GitHub Actions
-    - run tests on every push
-- Remove unnecessary libraries from requirements.txt
+## Currently under progress 
+- Writing tests
+    - basicDemo [x]
+    - selfMadeApi [ ]
+    - externalApi [ ]
 
+## Future improvements / going to do
+- [ ] HTTPS support in Nginx (port 443 is not in use yet)
+- [ ] Make Nginx resolve container names at runtime, so a restarted container doesn't break routing
+- [ ] Remove the published Postgres port
+- [ ] Add tests 
+- [ ] Improve overall fault tolerance
+    - [ ] Handle database errors
+    - [ ] Return clear HTTP errors
+- [ ] GitHub Actions
+    - [ ] Run tests on every push
+- [ ] Remove unnecessary libraries from requirements.txt
+- [ ] Full stack demo with FastAPI and some frontend development framework (not decided yet)

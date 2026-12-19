@@ -52,9 +52,9 @@ copy paste these URLs
 
 ## Currently under progress 
 - Writing tests
-    - basicDemo [x]
-    - selfMadeApi [ ]
-    - externalApi [ ]
+    - [x] basicDemo 
+    - [ ] selfMadeApi 
+    - [ ] externalApi
 
 ## Future improvements / going to do
 - [ ] HTTPS support in Nginx (port 443 is not in use yet)

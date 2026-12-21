@@ -7,8 +7,6 @@ load_dotenv()
 class DatabaseManager:
     def __init__(self):
         db_url = os.getenv('DATABASE_URL')
-        if not db_url:
-            raise ValueError("DATABASE_URL is missing from .env file")
         self.engine = create_engine(db_url)
     
 
@@ -22,21 +20,18 @@ class DatabaseManager:
 
         
     def write(self, query:str, params: dict):
-        try:
-            with self.engine.connect() as conn:
+        
+        with self.engine.connect() as conn:
                 conn.execute(text(query), params)
                 conn.commit()
-        except Exception as e:
-            print(f"Something went wrong: {e}")
+        
 
     def read(self, query:str):
-            try:
-                with self.engine.connect() as conn:
-                        result = conn.execute(text(query))
-                        return result.mappings().all()
 
-            except Exception as e:
-                    raise print(f"Something went wrong: {e}")
+        with self.engine.connect() as conn:
+                result = conn.execute(text(query))
+                return result.mappings().all()
+
 
     def delete(self, query:str, params):
         with self.engine.connect() as conn:

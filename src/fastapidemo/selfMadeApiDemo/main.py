@@ -1,9 +1,11 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from typing import List, Optional
 from pydantic import BaseModel, Field
 from enum import IntEnum
-from queries import create_table, insert_into
-from dbsm import DatabaseManager
+from sqlalchemy.exc import IntegrityError, OperationalError, SQLAlchemyError
+from .queries import create_table, insert_into
+from .dbsm import DatabaseManager
 
 db_manager = DatabaseManager()
 db_manager.init_db(create_table, insert_into)
@@ -24,8 +26,6 @@ class TodoUpdate(BaseModel):
 
 class TodoCreate(TodoBaseModel):
     pass
-
-
 
 
 @api.get('/api/get_todos', response_model=List[TodoBaseModel])
